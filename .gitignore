@@ -1,0 +1,57 @@
+# Docker
+.dockerignore
+
+# Environment files (contain secrets)
+.env
+.env.*
+!.env.example
+
+# Credentials and keys
+*.key
+auths/.management_key
+auths/.remote_management_key
+
+# Logs
+logs/
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+*.tar
+*.tar.gz
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Ruff
+.ruff_cache/
+
+# sisyphus (internal planning files)
+.sisyphus/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak

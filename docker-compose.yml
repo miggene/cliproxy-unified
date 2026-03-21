@@ -1,0 +1,38 @@
+services:
+  cliproxy-unified:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cliproxy-unified
+    ports:
+      - "8317:8317"     # CLIProxyAPI 主 API 端口
+      - "5000:5000"     # CPA-Dashboard Web 控制面板
+      # OAuth 回调端口（按需启用，远程 OAuth 必须暴露）
+      - "8085:8085"     # Gemini CLI OAuth 回调
+      - "1455:1455"     # Codex OAuth 回调
+      - "54545:54545"   # Claude OAuth 回调
+      - "51121:51121"   # Antigravity OAuth 回调
+      - "55998:55998"   # iFlow OAuth 回调
+      - "11451:11451"   # 备用回调端口
+    volumes:
+      # 共享配置文件
+      - ./config.yaml:/CLIProxyAPI/config.yaml
+      # 共享认证目录
+      - ./auths:/root/.cli-proxy-api
+      # 共享日志目录
+      - ./logs:/CLIProxyAPI/logs
+    environment:
+      - TZ=Asia/Shanghai
+    # External URL auto-configured at runtime (leave empty for local use)
+      # CPA-Dashboard 配置
+      - CPA_CONFIG_PATH=/CLIProxyAPI/config.yaml
+      - CPA_AUTH_DIR=/root/.cli-proxy-api
+      - CPA_SERVICE_DIR=/CLIProxyAPI
+      - CPA_BINARY_NAME=CLIProxyAPI
+      - CPA_LOG_FILE=/CLIProxyAPI/logs/cliproxyapi.log
+      - CPA_MANAGEMENT_URL=http://127.0.0.1:8317
+      # CPA_MANAGEMENT_KEY will be auto-generated at startup
+      - WEBUI_HOST=0.0.0.0
+      - WEBUI_PORT=5000
+      - CPA_QUOTA_REFRESH_CONCURRENCY=4
+    restart: unless-stopped
