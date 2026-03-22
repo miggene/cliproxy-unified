@@ -11,6 +11,8 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"os"
+	"strings"
 	"time"
 
 	"github.com/router-for-me/CLIProxyAPI/v6/internal/auth/codex"
@@ -27,11 +29,19 @@ import (
 )
 
 // OAuth configuration constants for Gemini
-const (
-	ClientID            = "YOUR_GEMINI_CLIENT_ID.apps.googleusercontent.com"
-	ClientSecret        = "YOUR_GEMINI_CLIENT_SECRET"
-	DefaultCallbackPort = 8085
+var (
+	ClientID     = getEnvOrDefault("GEMINI_CLIENT_ID", "YOUR_GEMINI_CLIENT_ID.apps.googleusercontent.com")
+	ClientSecret = getEnvOrDefault("GEMINI_CLIENT_SECRET", "YOUR_GEMINI_CLIENT_SECRET")
 )
+
+const DefaultCallbackPort = 8085
+
+func getEnvOrDefault(key, defaultValue string) string {
+	if value := strings.TrimSpace(os.Getenv(key)); value != "" {
+		return value
+	}
+	return defaultValue
+}
 
 // OAuth scopes for Gemini authentication
 var Scopes = []string{

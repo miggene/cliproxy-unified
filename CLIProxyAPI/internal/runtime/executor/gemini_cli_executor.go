@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"os"
 	"regexp"
 	"strconv"
 	"strings"
@@ -32,11 +33,21 @@ import (
 )
 
 const (
-	codeAssistEndpoint      = "https://cloudcode-pa.googleapis.com"
-	codeAssistVersion       = "v1internal"
-	geminiOAuthClientID     = "YOUR_GEMINI_CLIENT_ID.apps.googleusercontent.com"
-	geminiOAuthClientSecret = "YOUR_GEMINI_CLIENT_SECRET"
+	codeAssistEndpoint = "https://cloudcode-pa.googleapis.com"
+	codeAssistVersion  = "v1internal"
 )
+
+var (
+	geminiOAuthClientID     = getEnvOrDefault("GEMINI_CLIENT_ID", "YOUR_GEMINI_CLIENT_ID.apps.googleusercontent.com")
+	geminiOAuthClientSecret = getEnvOrDefault("GEMINI_CLIENT_SECRET", "YOUR_GEMINI_CLIENT_SECRET")
+)
+
+func getEnvOrDefault(key, defaultValue string) string {
+	if value := strings.TrimSpace(os.Getenv(key)); value != "" {
+		return value
+	}
+	return defaultValue
+}
 
 var geminiOAuthScopes = []string{
 	"https://www.googleapis.com/auth/cloud-platform",

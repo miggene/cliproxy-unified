@@ -1,12 +1,25 @@
 // Package antigravity provides OAuth2 authentication functionality for the Antigravity provider.
 package antigravity
 
-// OAuth client credentials and configuration
-const (
-	ClientID     = "YOUR_ANTIGRAVITY_CLIENT_ID.apps.googleusercontent.com"
-	ClientSecret = "YOUR_ANTIGRAVITY_CLIENT_SECRET"
-	CallbackPort = 51121
+import (
+	"os"
+	"strings"
 )
+
+// OAuth client credentials and configuration
+var (
+	ClientID     = getEnvOrDefault("ANTIGRAVITY_CLIENT_ID", "YOUR_ANTIGRAVITY_CLIENT_ID.apps.googleusercontent.com")
+	ClientSecret = getEnvOrDefault("ANTIGRAVITY_CLIENT_SECRET", "YOUR_ANTIGRAVITY_CLIENT_SECRET")
+)
+
+const CallbackPort = 51121
+
+func getEnvOrDefault(key, defaultValue string) string {
+	if value := strings.TrimSpace(os.Getenv(key)); value != "" {
+		return value
+	}
+	return defaultValue
+}
 
 // Scopes defines the OAuth scopes required for Antigravity authentication
 var Scopes = []string{

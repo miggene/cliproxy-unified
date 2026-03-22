@@ -7,6 +7,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"os"
 	"strings"
 	"time"
 
@@ -21,9 +22,9 @@ import (
 
 const defaultAPICallTimeout = 60 * time.Second
 
-const (
-	geminiOAuthClientID     = "YOUR_GEMINI_CLIENT_ID.apps.googleusercontent.com"
-	geminiOAuthClientSecret = "YOUR_GEMINI_CLIENT_SECRET"
+var (
+	geminiOAuthClientID     = getEnvOrDefault("GEMINI_CLIENT_ID", "YOUR_GEMINI_CLIENT_ID.apps.googleusercontent.com")
+	geminiOAuthClientSecret = getEnvOrDefault("GEMINI_CLIENT_SECRET", "YOUR_GEMINI_CLIENT_SECRET")
 )
 
 var geminiOAuthScopes = []string{
@@ -32,10 +33,17 @@ var geminiOAuthScopes = []string{
 	"https://www.googleapis.com/auth/userinfo.profile",
 }
 
-const (
-	antigravityOAuthClientID     = "YOUR_ANTIGRAVITY_CLIENT_ID.apps.googleusercontent.com"
-	antigravityOAuthClientSecret = "YOUR_ANTIGRAVITY_CLIENT_SECRET"
+var (
+	antigravityOAuthClientID     = getEnvOrDefault("ANTIGRAVITY_CLIENT_ID", "YOUR_ANTIGRAVITY_CLIENT_ID.apps.googleusercontent.com")
+	antigravityOAuthClientSecret = getEnvOrDefault("ANTIGRAVITY_CLIENT_SECRET", "YOUR_ANTIGRAVITY_CLIENT_SECRET")
 )
+
+func getEnvOrDefault(key, defaultValue string) string {
+	if value := strings.TrimSpace(os.Getenv(key)); value != "" {
+		return value
+	}
+	return defaultValue
+}
 
 var antigravityOAuthTokenURL = "https://oauth2.googleapis.com/token"
 
